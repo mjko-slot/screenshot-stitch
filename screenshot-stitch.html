@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15161B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="スクショ連結">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<title>スクショ連結</title>
+<style>
+  :root{
+    --bg:#15161B; --panel:#1D1F27; --panel-2:#23262F; --line:#2E323D;
+    --ink:#E9EAEE; --muted:#9096A3; --accent:#9A8CFF; --sand:#D9C7A7; --danger:#E4785F;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+    --jp: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg); color:var(--ink); font-family:var(--jp); font-size:15px; line-height:1.6;
+    padding:0 16px calc(100px + env(safe-area-inset-bottom)); -webkit-text-size-adjust:100%}
+  header{padding:28px 0 20px; border-bottom:1px solid var(--line)}
+  h1{font-size:21px; font-weight:700; letter-spacing:.04em; margin:0}
+  header p{margin:6px 0 0; color:var(--muted); font-size:13px}
+  .step{padding:22px 0; border-bottom:1px solid var(--line)}
+  .eyebrow{display:flex; align-items:baseline; gap:10px; margin:0 0 14px}
+  .eyebrow b{font-family:var(--mono); font-size:11px; color:var(--accent); letter-spacing:.14em}
+  .eyebrow span{font-size:14px; font-weight:700; letter-spacing:.06em}
+  .eyebrow em{font-style:normal; color:var(--muted); font-size:12px; margin-left:auto; font-family:var(--mono)}
+  button, select, input[type=number], input[type=color], label.file{
+    font-family:inherit; font-size:15px; color:var(--ink); background:var(--panel-2);
+    border:1px solid var(--line); border-radius:10px; padding:11px 14px; -webkit-appearance:none; appearance:none}
+  button{cursor:pointer}
+  button:active{transform:translateY(1px)}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  label.file{display:block; text-align:center; border-style:dashed; border-color:#3A3F4C;
+    background:var(--panel); padding:22px 14px; color:var(--sand); font-weight:600}
+  label.file input{display:none}
+  .row{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+  .row button{flex:1 1 auto; background:transparent; color:var(--muted); font-size:13px; padding:9px 10px}
+  ol.strips{list-style:none; margin:0; padding:0}
+  .strip{display:flex; align-items:center; gap:12px; background:var(--panel);
+    border:1px solid var(--line); border-radius:12px; padding:10px}
+  .strip .no{font-family:var(--mono); font-size:11px; color:var(--muted); width:18px; text-align:right}
+  .strip .thumb{width:44px; height:60px; object-fit:cover; object-position:top; border-radius:6px; background:#0D0E12; flex:0 0 auto}
+  .strip .meta{flex:1; min-width:0}
+  .strip .meta .name{font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .strip .meta .dim{font-family:var(--mono); font-size:11px; color:var(--muted)}
+  .strip .ctl{display:flex; gap:4px}
+  .strip .ctl button{padding:8px 10px; font-size:13px; background:transparent; border-color:transparent; color:var(--muted)}
+  .strip .ctl button.del{color:var(--danger)}
+  .seam{display:flex; align-items:center; gap:8px; padding:5px 0 5px 30px}
+  .seam .dash{flex:1; height:0; border-top:1px dashed #3D424F}
+  .seam .tag{font-family:var(--mono); font-size:10px; letter-spacing:.08em; color:var(--sand); opacity:.85}
+  .seam.cut .tag{color:var(--accent)}
+  .field{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:9px 0}
+  .field > span{font-size:14px}
+  .field .hint{display:block; font-size:11px; color:var(--muted); line-height:1.4}
+  .field select, .field input[type=number]{min-width:120px; text-align:right; padding:9px 12px}
+  .field input[type=number]{width:96px; min-width:0; font-family:var(--mono)}
+  .field input[type=color]{width:48px; height:38px; padding:3px}
+  .switch{display:flex; align-items:center; gap:8px; color:var(--muted); font-size:13px; padding:4px 0 10px}
+  .switch input{width:18px; height:18px; accent-color:var(--accent)}
+  details summary{list-style:none; cursor:pointer; color:var(--muted); font-size:13px;
+    font-family:var(--mono); letter-spacing:.06em; padding:6px 0}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"＋ "; color:var(--accent)}
+  details[open] summary::before{content:"− "}
+  .bar{position:fixed; left:0; right:0; bottom:0; z-index:5; background:rgba(21,22,27,.93);
+    -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-top:1px solid var(--line);
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom)); display:flex; align-items:center; gap:12px}
+  .bar .readout{font-family:var(--mono); font-size:11px; color:var(--muted); line-height:1.4; flex:1}
+  .bar .readout b{color:var(--sand); font-weight:500}
+  .bar .go{background:var(--accent); color:#14121F; border:none; font-weight:700; padding:13px 22px; border-radius:11px}
+  .bar .go[disabled]{background:var(--panel-2); color:#5C616D}
+  #result{padding:22px 0 8px}
+  .saveAll{width:100%; background:var(--sand); color:#241E12; border:none; font-weight:700; padding:15px; border-radius:12px; margin-bottom:6px}
+  .card{margin-top:18px}
+  .card img{width:100%; height:auto; display:block; border-radius:10px; border:1px solid var(--line); background:#fff}
+  .card .cap{display:flex; align-items:center; gap:10px; margin-top:8px}
+  .card .cap span{font-family:var(--mono); font-size:11px; color:var(--muted); flex:1}
+  .card .cap a{font-size:13px; color:var(--accent); text-decoration:none}
+  .note{color:var(--muted); font-size:12px; margin:12px 0 0}
+  .empty{color:var(--muted); font-size:13px; text-align:center; padding:18px 0}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>スクショ連結</h1>
+  <p>写真を選んで、並べて、つなぎます。画像は端末の中だけで処理されます。</p>
+</header>
+
+<section class="step">
+  <div class="eyebrow"><b>01</b><span>画像を選ぶ</span><em id="count">0枚</em></div>
+  <label class="file">写真を選ぶ<input id="picker" type="file" accept="image/*" multiple></label>
+  <div class="row">
+    <button id="sortName">ファイル名順にそろえる</button>
+    <button id="reverse">逆順にする</button>
+    <button id="clear">全部消す</button>
+  </div>
+</section>
+
+<section class="step">
+  <div class="eyebrow"><b>02</b><span>並べる</span><em id="seamInfo">つなぎ目 0</em></div>
+  <ol class="strips" id="list"></ol>
+  <div class="empty" id="empty">まだ画像がありません。</div>
+</section>
+
+<section class="step">
+  <div class="eyebrow"><b>03</b><span>仕上げ</span></div>
+
+  <label class="field"><span>用途<span class="hint">Claudeに渡す場合は文字が潰れないよう分けて出力します</span></span>
+    <select id="mode">
+      <option value="ai">Claudeに渡す</option>
+      <option value="one">1枚にまとめる</option>
+    </select>
+  </label>
+
+  <div id="aiOpts">
+    <label class="field"><span>1画像あたりの枚数<span class="hint">横に並べます。2枚が読みやすさとのバランス点</span></span>
+      <select id="per"><option value="1">1枚（最も鮮明）</option><option value="2" selected>2枚</option><option value="3">3枚</option><option value="4">4枚</option></select>
+    </label>
+  </div>
+
+  <div id="oneOpts" hidden>
+    <label class="field"><span>つなぐ向き</span>
+      <select id="dir"><option value="v">縦（上から下）</option><option value="h">横（左から右）</option></select>
+    </label>
+    <label class="field"><span>倍率<span class="hint">自動＝保存できる上限まで縮小</span></span>
+      <select id="scale">
+        <option value="auto">自動</option><option value="1">そのまま 1/1</option>
+        <option value="0.5">1/2</option><option value="0.3333333">1/3</option>
+        <option value="0.25">1/4</option><option value="0.125">1/8</option>
+      </select>
+    </label>
+  </div>
+
+  <label class="field"><span>幅のそろえ方<span class="hint">サイズ違いが混ざったとき</span></span>
+    <select id="align">
+      <option value="max">いちばん広い画像に合わせる</option>
+      <option value="min">いちばん狭い画像に合わせる</option>
+      <option value="none">拡大縮小しない</option>
+    </select>
+  </label>
+
+  <details open>
+    <summary>つなぎ目のカット</summary>
+    <label class="field"><span>各画像の上をカット<span class="hint">時刻・電波の帯はだいたい 60〜120px</span></span>
+      <input id="cutStart" type="number" min="0" step="1" value="0"></label>
+    <label class="field"><span>各画像の下をカット</span>
+      <input id="cutEnd" type="number" min="0" step="1" value="0"></label>
+    <div class="switch"><input id="keepEnds" type="checkbox" checked><label for="keepEnds">最初の上と最後の下は切らない</label></div>
+    <label class="field"><span>画像どうしのすき間</span>
+      <input id="gap" type="number" min="0" step="1" value="0"></label>
+    <label class="field"><span>背景の色</span><input id="bg" type="color" value="#ffffff"></label>
+  </details>
+
+  <details>
+    <summary>保存する形式</summary>
+    <label class="field"><span>形式</span>
+      <select id="fmt"><option value="image/jpeg">JPEG（軽い）</option><option value="image/png">PNG（きれい）</option></select></label>
+    <label class="field" id="qField"><span>JPEGの画質</span>
+      <input id="quality" type="number" min="10" max="100" step="5" value="92"></label>
+  </details>
+</section>
+
+<section id="result" hidden>
+  <div class="eyebrow"><b>04</b><span>できあがり</span><em id="outMeta"></em></div>
+  <button class="saveAll" id="saveAll">写真に保存</button>
+  <p class="note" id="saveNote">共有メニューが開いたら「画像を保存」を選ぶと写真アプリに入ります。</p>
+  <div id="cards"></div>
+</section>
+
+<div class="bar">
+  <div class="readout" id="readout">画像を選ぶと出力サイズが出ます</div>
+  <button class="go" id="go" disabled>つなぐ</button>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var MAX_SIDE = 16384, MAX_AREA = 16777216;          // Safariのキャンバス上限
+  var AI_LONG = 1568, AI_PIXELS = 1150000;            // Claudeが受け取る際の縮小基準
+  var STEPS = [1, 0.75, 0.5, 1/3, 0.25, 1/6, 0.125, 1/12, 1/16];
+
+  var items = [], uid = 0, outputs = [];
+  var $ = function(id){ return document.getElementById(id); };
+  var list = $('list'), empty = $('empty');
+
+  async function loadBitmap(file){
+    if (window.createImageBitmap){
+      try { return await createImageBitmap(file, {imageOrientation:'from-image'}); }
+      catch(e){ try { return await createImageBitmap(file); } catch(e2){} }
+    }
+    return await new Promise(function(res, rej){
+      var img = new Image();
+      img.onload = function(){ res(img); };
+      img.onerror = function(){ rej(new Error('load')); };
+      img.src = URL.createObjectURL(file);
+    });
+  }
+
+  $('picker').addEventListener('change', async function(e){
+    var files = Array.prototype.slice.call(e.target.files || []);
+    for (var i=0;i<files.length;i++){
+      var f = files[i];
+      if (f.type.indexOf('image/') !== 0) continue;
+      try{
+        var bmp = await loadBitmap(f);
+        items.push({ id:++uid, name:f.name || ('image-'+uid), bmp:bmp,
+          w: bmp.width || bmp.naturalWidth, h: bmp.height || bmp.naturalHeight,
+          thumb: URL.createObjectURL(f) });
+      }catch(err){}
+    }
+    e.target.value = '';
+    render();
+  });
+
+  function escapeHTML(s){ return String(s).replace(/[&<>"]/g, function(c){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+
+  function render(){
+    list.innerHTML = '';
+    empty.hidden = items.length > 0;
+    $('count').textContent = items.length + '枚';
+    $('seamInfo').textContent = 'つなぎ目 ' + Math.max(0, items.length - 1);
+    var per = parseInt($('per').value, 10), ai = $('mode').value === 'ai';
+
+    items.forEach(function(it, i){
+      var li = document.createElement('li');
+      li.className = 'strip';
+      li.innerHTML =
+        '<span class="no">' + String(i+1).padStart(2,'0') + '</span>' +
+        '<img class="thumb" src="' + it.thumb + '" alt="">' +
+        '<span class="meta"><span class="name">' + escapeHTML(it.name) + '</span>' +
+        '<span class="dim">' + it.w + ' × ' + it.h + '</span></span>' +
+        '<span class="ctl">' +
+          '<button data-a="up" aria-label="上へ">↑</button>' +
+          '<button data-a="down" aria-label="下へ">↓</button>' +
+          '<button data-a="del" class="del" aria-label="削除">✕</button></span>';
+      li.querySelectorAll('button').forEach(function(b){
+        b.addEventListener('click', function(){ act(b.getAttribute('data-a'), i); });
+      });
+      list.appendChild(li);
+
+      if (i < items.length - 1){
+        var isCut = ai && ((i+1) % per === 0);
+        var s = document.createElement('li');
+        s.className = 'seam' + (isCut ? ' cut' : '');
+        s.innerHTML = '<span class="dash"></span><span class="tag">' +
+          (isCut ? 'ここで別の画像に' : 'SEAM ' + String(i+1).padStart(2,'0')) +
+          '</span><span class="dash"></span>';
+        list.appendChild(s);
+      }
+    });
+    updateReadout();
+  }
+
+  function act(a, i){
+    if (a === 'up' && i > 0){ var t = items[i]; items[i] = items[i-1]; items[i-1] = t; }
+    if (a === 'down' && i < items.length-1){ var u = items[i]; items[i] = items[i+1]; items[i+1] = u; }
+    if (a === 'del'){ URL.revokeObjectURL(items[i].thumb); items.splice(i,1); }
+    render();
+  }
+
+  $('sortName').addEventListener('click', function(){
+    items.sort(function(a,b){ return a.name.localeCompare(b.name,'ja',{numeric:true}); }); render(); });
+  $('reverse').addEventListener('click', function(){ items.reverse(); render(); });
+  $('clear').addEventListener('click', function(){
+    items.forEach(function(it){ URL.revokeObjectURL(it.thumb); }); items = []; render(); });
+
+  function opts(){
+    var mode = $('mode').value;
+    return {
+      mode: mode,
+      per: Math.max(1, parseInt($('per').value, 10)),
+      dir: mode === 'ai' ? 'h' : $('dir').value,
+      align: $('align').value,
+      scale: $('scale').value,
+      cutStart: Math.max(0, parseInt($('cutStart').value || 0, 10)),
+      cutEnd: Math.max(0, parseInt($('cutEnd').value || 0, 10)),
+      keepEnds: $('keepEnds').checked,
+      gap: Math.max(0, parseInt($('gap').value || 0, 10)),
+      bg: $('bg').value,
+      fmt: $('fmt').value,
+      quality: Math.min(100, Math.max(10, parseInt($('quality').value || 92, 10)))/100
+    };
+  }
+
+  function chunk(arr, n){
+    var out = [];
+    for (var i=0;i<arr.length;i+=n) out.push(arr.slice(i, i+n));
+    return out;
+  }
+
+  // グループ内の配置を組む。カットは全体の先頭・末尾だけ保護する
+  function layout(group, o, isFirstGroup, isLastGroup){
+    var vertical = o.dir === 'v';
+    var crossOf = function(it){ return vertical ? it.w : it.h; };
+    var crosses = group.map(crossOf);
+    var base = null;
+    if (o.align === 'max') base = Math.max.apply(null, crosses);
+    else if (o.align === 'min') base = Math.min.apply(null, crosses);
+
+    var plan = group.map(function(it, i){
+      var cs = o.cutStart, ce = o.cutEnd;
+      if (o.keepEnds){
+        if (isFirstGroup && i === 0) cs = 0;
+        if (isLastGroup && i === group.length-1) ce = 0;
+      }
+      var srcMain = vertical ? it.h : it.w;
+      var sMain = Math.max(1, srcMain - cs - ce);
+      var srcCross = crossOf(it);
+      var target = base === null ? srcCross : base;
+      var k = target / srcCross;
+      return { it:it, sx: vertical?0:cs, sy: vertical?cs:0,
+        sw: vertical? it.w : sMain, sh: vertical? sMain : it.h,
+        dCross: target, dMain: sMain*k };
+    });
+    var crossMax = Math.max.apply(null, plan.map(function(p){ return p.dCross; }));
+    var mainTotal = plan.reduce(function(a,p){ return a+p.dMain; }, 0) + o.gap*(plan.length-1);
+    return { vertical:vertical, plan:plan, crossMax:crossMax, mainTotal:mainTotal };
+  }
+
+  function dimAt(L, s){
+    return L.vertical
+      ? { w: Math.max(1, Math.round(L.crossMax*s)), h: Math.max(1, Math.round(L.mainTotal*s)) }
+      : { w: Math.max(1, Math.round(L.mainTotal*s)), h: Math.max(1, Math.round(L.crossMax*s)) };
+  }
+  function fits(w,h){ return w<=MAX_SIDE && h<=MAX_SIDE && w*h<=MAX_AREA; }
+
+  function resolve(o, L){
+    if (o.mode === 'ai'){
+      var full = dimAt(L, 1);
+      var s = Math.min(1, AI_LONG/Math.max(full.w, full.h), Math.sqrt(AI_PIXELS/(full.w*full.h)));
+      var d = dimAt(L, s);
+      return { scale:s, w:d.w, h:d.h, over:false };
+    }
+    if (o.scale === 'auto'){
+      for (var i=0;i<STEPS.length;i++){
+        var a = dimAt(L, STEPS[i]);
+        if (fits(a.w, a.h)) return { scale:STEPS[i], w:a.w, h:a.h, over:false };
+      }
+      var last = dimAt(L, STEPS[STEPS.length-1]);
+      return { scale:STEPS[STEPS.length-1], w:last.w, h:last.h, over:true };
+    }
+    var sv = parseFloat(o.scale), dv = dimAt(L, sv);
+    return { scale:sv, w:dv.w, h:dv.h, over:!fits(dv.w, dv.h) };
+  }
+
+  function groupsOf(o){
+    return o.mode === 'ai' ? chunk(items, o.per) : [items.slice()];
+  }
+
+  function updateReadout(){
+    var go = $('go');
+    if (!items.length){ $('readout').textContent = '画像を選ぶと出力サイズが出ます'; go.disabled = true; return; }
+    go.disabled = false;
+    var o = opts(), gs = groupsOf(o);
+    var L0 = layout(gs[0], o, true, gs.length === 1);
+    var r0 = resolve(o, L0);
+    if (o.mode === 'ai'){
+      var perW = Math.round(r0.w / gs[0].length);
+      $('readout').innerHTML = '出力 <b>' + gs.length + '枚</b>（' + r0.w + '×' + r0.h + 'px）<br>' +
+        'スクショ1枚あたり横 <b>' + perW + 'px</b> で渡ります';
+    } else {
+      $('readout').innerHTML = '出力 <b>' + r0.w + ' × ' + r0.h + '</b> px　倍率 <b>' +
+        (Math.abs(r0.scale-1)<1e-6 ? '1/1' : '1/' + Math.round(1/r0.scale)) + '</b>' +
+        (r0.over ? '<br>この大きさは保存できないかもしれません' : '');
+    }
+  }
+
+  ['mode','per','dir','align','scale','cutStart','cutEnd','keepEnds','gap','bg','fmt','quality'].forEach(function(id){
+    $(id).addEventListener('change', render);
+    $(id).addEventListener('input', updateReadout);
+  });
+  $('mode').addEventListener('change', function(){
+    var ai = $('mode').value === 'ai';
+    $('aiOpts').hidden = !ai; $('oneOpts').hidden = ai;
+  });
+  $('fmt').addEventListener('change', function(){ $('qField').hidden = $('fmt').value !== 'image/jpeg'; });
+
+  $('go').addEventListener('click', function(){
+    var btn = $('go');
+    btn.disabled = true; btn.textContent = '処理中';
+    setTimeout(async function(){
+      try { await buildAll(); }
+      catch(err){ alert('つなげませんでした。枚数を減らすか、倍率を下げてみてください。'); }
+      btn.disabled = false; btn.textContent = 'つなぐ';
+    }, 30);
+  });
+
+  function drawGroup(group, o, isFirst, isLast){
+    var L = layout(group, o, isFirst, isLast), r = resolve(o, L), s = r.scale;
+    var cv = document.createElement('canvas');
+    cv.width = r.w; cv.height = r.h;
+    var ctx = cv.getContext('2d');
+    ctx.fillStyle = o.bg; ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    var cursor = 0;
+    L.plan.forEach(function(p, i){
+      var a0 = Math.round(cursor*s), a1 = Math.round((cursor+p.dMain)*s);
+      var c0 = Math.round(((L.crossMax - p.dCross)/2)*s), c1 = c0 + Math.round(p.dCross*s);
+      var mainLen = Math.max(1, a1-a0), crossLen = Math.max(1, c1-c0);
+      if (L.vertical) ctx.drawImage(p.it.bmp, p.sx, p.sy, p.sw, p.sh, c0, a0, crossLen, mainLen);
+      else ctx.drawImage(p.it.bmp, p.sx, p.sy, p.sw, p.sh, a0, c0, mainLen, crossLen);
+      cursor += p.dMain + (i < L.plan.length-1 ? o.gap : 0);
+    });
+    return cv;
+  }
+
+  function toBlob(cv, o){
+    return new Promise(function(res){
+      cv.toBlob(function(b){ res(b); }, o.fmt, o.fmt === 'image/jpeg' ? o.quality : undefined);
+    });
+  }
+
+  async function buildAll(){
+    var o = opts(), gs = groupsOf(o);
+    outputs.forEach(function(x){ URL.revokeObjectURL(x.url); });
+    outputs = [];
+    var ext = o.fmt === 'image/png' ? 'png' : 'jpg';
+    var stamp = Date.now();
+
+    for (var i=0;i<gs.length;i++){
+      var cv = drawGroup(gs[i], o, i === 0, i === gs.length-1);
+      var blob = await toBlob(cv, o);
+      if (!blob) continue;
+      var name = 'stitch-' + stamp + '-' + String(i+1).padStart(2,'0') + '.' + ext;
+      outputs.push({ blob:blob, url:URL.createObjectURL(blob), name:name, w:cv.width, h:cv.height });
+      cv.width = cv.height = 0;
+    }
+    paint();
+  }
+
+  function paint(){
+    var wrap = $('cards');
+    wrap.innerHTML = '';
+    var total = outputs.reduce(function(a,x){ return a+x.blob.size; }, 0);
+    $('outMeta').textContent = outputs.length + '枚 / ' + (total/1048576).toFixed(1) + 'MB';
+    $('saveAll').textContent = outputs.length > 1 ? ('写真に保存（' + outputs.length + '枚）') : '写真に保存';
+    outputs.forEach(function(x, i){
+      var d = document.createElement('div');
+      d.className = 'card';
+      d.innerHTML = '<img src="' + x.url + '" alt="連結した画像 ' + (i+1) + '">' +
+        '<div class="cap"><span>' + String(i+1).padStart(2,'0') + '　' + x.w + '×' + x.h +
+        ' / ' + (x.blob.size/1048576).toFixed(1) + 'MB</span>' +
+        '<a href="' + x.url + '" download="' + x.name + '">ダウンロード</a></div>';
+      wrap.appendChild(d);
+    });
+    $('result').hidden = false;
+    $('result').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  $('saveAll').addEventListener('click', async function(){
+    if (!outputs.length) return;
+    var files = outputs.map(function(x){ return new File([x.blob], x.name, {type:x.blob.type}); });
+    if (navigator.canShare && navigator.canShare({files:files})){
+      try { await navigator.share({files:files}); } catch(e){}
+      return;
+    }
+    if (navigator.canShare && navigator.canShare({files:[files[0]]})){
+      for (var i=0;i<files.length;i++){
+        try { await navigator.share({files:[files[i]]}); } catch(e){ break; }
+      }
+      return;
+    }
+    $('saveNote').textContent = 'この端末では共有が使えません。画像を長押しして「写真に追加」を選んでください。';
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
